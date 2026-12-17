@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9b6f3b2e38ea5149b976ca82939e988, type: 3}
+  m_Name: AudioLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::ForgottenTemple.AudioLibrary
+  clips:
+  - id: Menu
+    clip: {fileID: 8300000, guid: 2e1f9fba7d96bf4499859cfc3c263976, type: 3}
+  - id: Jungle
+    clip: {fileID: 8300000, guid: f02efc6077d07cd488b61a8dee529b44, type: 3}
+  - id: Dungeon
+    clip: {fileID: 8300000, guid: e37e40bf42d6fcb43b84df5b35ade168, type: 3}
+  - id: Puzzle
+    clip: {fileID: 8300000, guid: 6ca7d9122f9f37b4d8ffb031f6959f54, type: 3}
+  - id: Boss
+    clip: {fileID: 8300000, guid: dd37b8d40383ae743823b9294d6f253c, type: 3}
+  - id: Final
+    clip: {fileID: 8300000, guid: 88ed7802732a3804fb871ecb1f3f28e1, type: 3}
+  - id: Footstep
+    clip: {fileID: 8300000, guid: 4c2baf05075f16642a198b2667af212f, type: 3}
+  - id: Jump
+    clip: {fileID: 8300000, guid: 8c8aebfbcef08a149babc02adee78201, type: 3}
+  - id: Land
+    clip: {fileID: 8300000, guid: 88c42fe3c52731c4f8a455cd71176ed0, type: 3}
+  - id: KeyCollect
+    clip: {fileID: 8300000, guid: 9bba79183b9ae2942bc4364038449b2c, type: 3}
+  - id: DoorOpen
+    clip: {fileID: 8300000, guid: dbe49b3f89dbcae428df3234dd8d8bf0, type: 3}
+  - id: GateSlam
+    clip: {fileID: 8300000, guid: df1504e891a40ee43bb2fff668d41350, type: 3}
+  - id: TrapActivate
+    clip: {fileID: 8300000, guid: f1b7b850432969b43a67fca950c26960, type: 3}
+  - id: Spikes
+    clip: {fileID: 8300000, guid: a554de034e78de1488a0b3fde17dab55, type: 3}
+  - id: Swing
+    clip: {fileID: 8300000, guid: 5cbd0f911a8b5bf469411bbaf9a42efe, type: 3}
+  - id: PuzzleClick
+    clip: {fileID: 8300000, guid: dacc383f1180e9a4aa9af4176cbee8d0, type: 3}
+  - id: PuzzleSolved
+    clip: {fileID: 8300000, guid: f4dc819ba4b08554798af0da8857903b, type: 3}
+  - id: BossAttack
+    clip: {fileID: 8300000, guid: 8eb5d67f5b5bc2a4e88c5cb94b3cc4cb, type: 3}
+  - id: BossProjectile
+    clip: {fileID: 8300000, guid: 4f6cc737c2fc4d54aad4954779f93d6c, type: 3}
+  - id: BossCharge
+    clip: {fileID: 8300000, guid: 91d618cb2242b0e43aa3290bceec7d44, type: 3}
+  - id: BossLaugh
+    clip: {fileID: 8300000, guid: 8b30799acd95b0546a7f2060b881fd3c, type: 3}
+  - id: BossHit
+    clip: {fileID: 8300000, guid: 9f0a13de774eb9040bcc18b64cda7c9d, type: 3}
+  - id: BossDefeat
+    clip: {fileID: 8300000, guid: 7f8c6130129134b4aa4010363f05f862, type: 3}
+  - id: PlayerHurt
+    clip: {fileID: 8300000, guid: 837cbfff5a04acf448c5dc9bd8a72000, type: 3}
+  - id: PlayerAttack
+    clip: {fileID: 8300000, guid: 8de87bfe647b68a4383820f71e6f83c2, type: 3}
+  - id: Impact
+    clip: {fileID: 8300000, guid: d0cff6bfaaa2daf48a8854d9db5cefa9, type: 3}
+  - id: ArtifactActivate
+    clip: {fileID: 8300000, guid: b547c75c309e19449b4349321439a960, type: 3}
+  - id: Victory
+    clip: {fileID: 8300000, guid: 214751eb4d774284b9f654d4eaf46ff3, type: 3}
+  - id: GameOver
+    clip: {fileID: 8300000, guid: bb56df73b1003114fa73bdf94f3a9cd1, type: 3}
+  - id: UIClick
+    clip: {fileID: 8300000, guid: 3e5e504b674f3a143a9500ac9cb40c48, type: 3}
+  - id: UIHover
+    clip: {fileID: 8300000, guid: 836197cfc9470e24f80af53224ef6bcd, type: 3}
+  - id: Notify
+    clip: {fileID: 8300000, guid: 89d836b37ddac024384a5c81b4e238dc, type: 3}
+  - id: Dodge
+    clip: {fileID: 8300000, guid: ea01964ef55bedd41a980962e56c752c, type: 3}
+  - id: EnemyDeath
+    clip: {fileID: 8300000, guid: d509f8e12a03d4145a94859729c925ca, type: 3}
+  - id: Crumble
+    clip: {fileID: 8300000, guid: e558c6a0d9359144483ab31e74d5bde4, type: 3}
+  - id: Heal
+    clip: {fileID: 8300000, guid: da836be77fbf98244b02948a31583d5b, type: 3}
+  - id: Teleport
+    clip: {fileID: 8300000, guid: c7b4f26f675e54a4bbf9402ef2d4ec39, type: 3}

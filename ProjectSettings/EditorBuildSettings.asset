@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Game/Scenes/MainMenu.unity
+    guid: f0f5a121212130740bbd5c7daf061430
+  - enabled: 1
+    path: Assets/Game/Scenes/Area1_TempleEntrance.unity
+    guid: 820180c8f88be614b81b99ae258f4290
+  - enabled: 1
+    path: Assets/Game/Scenes/Area2_HallOfSymbols.unity
+    guid: a7563964112cac34a827380454bced2c
+  - enabled: 1
+    path: Assets/Game/Scenes/Area3_Labyrinth.unity
+    guid: 7f5016b214fcd4243b473bd73b6143fb
+  - enabled: 1
+    path: Assets/Game/Scenes/Area4_GuardianArena.unity
+    guid: 6f2f826fa2f2cca41be9b63611f54bc3
+  - enabled: 1
+    path: Assets/Game/Scenes/Area5_HeartChamber.unity
+    guid: 58b9720bbb5c7484e82505a4eaf3ddcc
+  m_configObjects:
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  m_UseUCBPForAssetBundles: 0
