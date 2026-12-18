@@ -4,7 +4,9 @@
 
 A 3D action-adventure for Windows PC made in Unity 6. Survive ancient traps, solve the riddles of forgotten gods, escape a labyrinth full of stone sentinels, defeat the Joker Guardian and claim the Heart of Eternity.
 
-## ▶️ [Download & Play (Windows)](https://github.com/ayan-9/TheForgottenTemple/releases/latest/download/TheForgottenTemple_Windows.zip)
+## 🎮 [Play in your browser](https://ayan-9.github.io/TheForgottenTemple/)
+
+## ⬇️ [Download for Windows](https://github.com/ayan-9/TheForgottenTemple/releases/latest/download/TheForgottenTemple_Windows.zip)
 
 | | |
 |---|---|
