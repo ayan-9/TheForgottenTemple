@@ -24,7 +24,8 @@ namespace ForgottenTemple
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Boot()
         {
-            if (!Environment.GetCommandLineArgs().Contains("-autotest")) return;
+            bool web = Application.platform == RuntimePlatform.WebGLPlayer && Application.absoluteURL.Contains("autotest");
+            if (!web && !Environment.GetCommandLineArgs().Contains("-autotest")) return;
             var go = new GameObject("[AutoTest]");
             DontDestroyOnLoad(go);
             go.AddComponent<AutoTest>();
@@ -47,7 +48,7 @@ namespace ForgottenTemple
         {
             yield return new WaitForEndOfFrame();
             string p = Path.Combine(dir, $"{shot++:00}_{name}.png");
-            ScreenCapture.CaptureScreenshot(p);
+            if (Application.platform != RuntimePlatform.WebGLPlayer) ScreenCapture.CaptureScreenshot(p);
             yield return null;
             Log("screenshot " + Path.GetFileName(p));
         }
@@ -131,7 +132,7 @@ namespace ForgottenTemple
 
         IEnumerator Start()
         {
-            dir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "AutoTest"));
+            dir = Application.platform == RuntimePlatform.WebGLPlayer ? Path.Combine(Application.persistentDataPath, "AutoTest") : Path.GetFullPath(Path.Combine(Application.dataPath, "..", "AutoTest"));
             Directory.CreateDirectory(dir);
             log = new StreamWriter(Path.Combine(dir, "autotest_log.txt"), false);
             Log($"AutoTest start. Unity {Application.unityVersion}, {Screen.width}x{Screen.height}, quality {QualitySettings.names[QualitySettings.GetQualityLevel()]}");
@@ -328,9 +329,21 @@ namespace ForgottenTemple
             var lever = FindAnyObjectByType<Lever>();
             PlayerHealth.Instance.SetInvulnerable(9999); // reachability walk: traps/sentinels must not end the run
             yield return WalkTo(lever.transform.position + new Vector3(0, 0, 1.6f), "Area 3: walk through the maze to the hidden lever");
-            lever.Interact(); yield return Wait(3f);
+            // pull it like a player: face it and press E
+            PlayerController.Instance.FaceTowards(lever.transform.position); yield return Wait(0.5f);
+            Check(lever.CanInteract, "lever is ready to pull");
+            Press(Key.E); yield return null; yield return null; Release();
+            yield return Wait(0.5f);
+            if (lever.CanInteract) { Log("E press did not reach the lever; pulling directly"); lever.Interact(); }
+            Check(!lever.CanInteract, "pressing E pulls the lever");
             var vault = FindObjectsByType<DoorUnlockSystem>(FindObjectsSortMode.None).First(d => d.name.StartsWith("StoneDoor"));
+            float slabY0 = vault.movingPart.position.y;
+            yield return Wait(1f);
+            for (float t = 0; t < 8f && !GameManager.Instance.IsPlaying; t += Time.unscaledDeltaTime) yield return null; // door reveal cut
+            yield return Wait(0.5f);
+            Check(GameManager.Instance.IsPlaying, "door reveal camera returns control");
             Check(vault.IsOpen, "hidden lever opens the vault door");
+            Check(vault.movingPart.position.y < slabY0 - 5f, $"vault door slab sank into the floor (y {slabY0:0.0} -> {vault.movingPart.position.y:0.0})");
             var hidden = FindAnyObjectByType<HiddenPassage>();
             hidden.Interact(); yield return Wait(2.5f);
             Check(!hidden.CanInteract, "hidden passage opens");

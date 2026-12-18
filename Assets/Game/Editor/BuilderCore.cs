@@ -102,6 +102,36 @@ namespace ForgottenTemple.EditorTools
 
         public static void BatchBuildScenesOnly() => BuildAll();
 
+        /// <summary>Batch-mode entry point: WebGL player for GitHub Pages (env FT_WEB_DIR). Uses the already generated scenes.</summary>
+        public static void BatchBuildWebGL()
+        {
+            string outDir = Environment.GetEnvironmentVariable("FT_WEB_DIR");
+            if (string.IsNullOrEmpty(outDir)) outDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../TheForgottenTemple/WebGL"));
+            Directory.CreateDirectory(outDir);
+            SetBuildScenes();
+            // GitHub Pages can't send Content-Encoding headers, so the loader decompresses gzip itself.
+            PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;
+            PlayerSettings.WebGL.decompressionFallback = true;
+            PlayerSettings.WebGL.dataCaching = true;
+            PlayerSettings.WebGL.exceptionSupport = WebGLExceptionSupport.ExplicitlyThrownExceptionsOnly;
+            PlayerSettings.WebGL.nameFilesAsHashes = false;
+            PlayerSettings.WebGL.template = "APPLICATION:Default";
+            PlayerSettings.defaultWebScreenWidth = 1280;
+            PlayerSettings.defaultWebScreenHeight = 720;
+            PlayerSettings.runInBackground = true;
+            // smaller generated C++ = less memory for the wasm compiler on low-RAM machines
+            PlayerSettings.SetIl2CppCodeGeneration(UnityEditor.Build.NamedBuildTarget.WebGL, UnityEditor.Build.Il2CppCodeGeneration.OptimizeSize);
+            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+            {
+                scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray(),
+                locationPathName = outDir,
+                target = BuildTarget.WebGL,
+                options = BuildOptions.None
+            });
+            Debug.Log($"[TempleBuilder] WebGL build result: {report.summary.result}, size {report.summary.totalSize / (1024 * 1024)} MB, errors {report.summary.totalErrors}");
+            if (report.summary.result != BuildResult.Succeeded) EditorApplication.Exit(1);
+        }
+
         static void SetBuildScenes()
         {
             var list = new List<EditorBuildSettingsScene> { new EditorBuildSettingsScene($"{SceneDir}/{Scenes.MainMenu}.unity", true) };

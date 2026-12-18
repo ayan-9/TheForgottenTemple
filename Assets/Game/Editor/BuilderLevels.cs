@@ -632,7 +632,7 @@ namespace ForgottenTemple.EditorTools
             var crackHint = TriggerBox("CrackedWallHint", lv, g.C(5, 4) + Vector3.up * 1.5f, new Vector3(5, 3, 5)).AddComponent<StoryTrigger>();
             crackHint.notification = "That wall to the east looks cracked... press E to push it (shortcut!)"; crackHint.notificationColor = UIStyle.Cyan;
             var vaultHint = TriggerBox("VaultHint", lv, g.C(11, 6) + Vector3.up * 1.5f, new Vector3(5, 3, 5)).AddComponent<StoryTrigger>();
-            vaultHint.notification = "The key vault is sealed! A hidden lever in the south-east dead end opens it."; vaultHint.notificationColor = UIStyle.Amber;
+            vaultHint.notification = "The key vault is just ahead. If its door is still sealed, pull the hidden lever in the south-east dead end."; vaultHint.notificationColor = UIStyle.Amber;
             var leverHint = TriggerBox("LeverHint", lv, g.C(11, 4) + Vector3.up * 1.5f, new Vector3(5, 3, 5)).AddComponent<StoryTrigger>();
             leverHint.notification = "A red glow ahead... the hidden lever! Press E to pull it."; leverHint.notificationColor = UIStyle.Crimson;
             // a cyan beacon above the vault, visible over the maze walls' tops through the torch-lit haze

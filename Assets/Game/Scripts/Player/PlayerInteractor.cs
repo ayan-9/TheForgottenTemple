@@ -8,7 +8,7 @@ namespace ForgottenTemple
     {
         public float radius = 2.4f;
         IInteractable current;
-        readonly Collider[] buffer = new Collider[24];
+        readonly Collider[] buffer = new Collider[96];
 
         void Update()
         {
@@ -24,6 +24,7 @@ namespace ForgottenTemple
                     var it = buffer[i].GetComponentInParent<IInteractable>();
                     if (it == null || !((MonoBehaviour)it).isActiveAndEnabled) continue;
                     float d = (buffer[i].ClosestPoint(c) - c).sqrMagnitude;
+                    if (!it.CanInteract) d += 100f; // something usable always wins over a locked/used thing nearby
                     if (d < best) { best = d; current = it; }
                 }
             }

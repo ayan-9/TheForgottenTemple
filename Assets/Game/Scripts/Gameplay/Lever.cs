@@ -34,10 +34,32 @@ namespace ForgottenTemple
                 yield return null;
             }
             foreach (var m in targets) (m as ITriggerable)?.Trigger();
-            if (GameManager.Instance != null)
+            var gm = GameManager.Instance;
+            if (gm != null)
             {
-                if (!string.IsNullOrEmpty(message)) GameManager.Instance.Notify(message, UIStyle.Cyan);
-                if (!string.IsNullOrEmpty(objectiveAfter)) GameManager.Instance.SetObjective(objectiveAfter);
+                if (!string.IsNullOrEmpty(message)) gm.Notify(message, UIStyle.Cyan);
+                if (!string.IsNullOrEmpty(objectiveAfter)) gm.SetObjective(objectiveAfter);
+            }
+
+            // Show the player which door just opened (it is usually out of sight).
+            DoorUnlockSystem door = null;
+            foreach (var m in targets) if (m is DoorUnlockSystem d) { door = d; break; }
+            var cam = ThirdPersonCamera.Instance;
+            var player = PlayerController.Instance;
+            if (door != null && cam != null && player != null && gm != null && gm.IsPlaying)
+            {
+                gm.BeginCutscene();
+                Vector3 dp = door.transform.position;
+                float side = Mathf.Sign(Vector3.Dot(player.transform.position - dp, door.transform.forward));
+                if (side == 0) side = -1;
+                Vector3 camPos = dp + door.transform.forward * side * 5.5f + Vector3.up * 3.2f;
+                Vector3 look = dp + Vector3.up * 2.2f;
+                Vector3 startPos = cam.transform.position, startLook = cam.transform.position + cam.transform.forward * 5f;
+                yield return cam.Shot(startPos, camPos, startLook, look, 0.7f);
+                yield return cam.Shot(camPos, camPos + (look - camPos).normalized * 0.8f, look, look, 2.2f);
+                cam.SnapBehindTarget();
+                cam.EndCinematic();
+                gm.EndCutscene();
             }
         }
     }

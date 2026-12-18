@@ -88,6 +88,7 @@ namespace ForgottenTemple
         {
             get
             {
+                if (IsOpen) return null;
                 if (condition == DoorCondition.Keys) return $"Sealed  -  requires {requiredKeys} Ancient Keys  ({GameSession.KeyCount}/{requiredKeys})";
                 return lockedPrompt;
             }
